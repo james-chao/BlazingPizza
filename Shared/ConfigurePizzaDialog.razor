@@ -33,26 +33,23 @@
     [Parameter] public EventCallback OnConfirm { get; set; }
     ElementReference sizeRange;
 
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (Pizza.Special.Name == "Margherita Family Size")
+        {
+            if (firstRender)
+            {
+                await JS.InvokeVoidAsync("disableElement", sizeRange);
+            }
+        }
+    }
+
     protected override void OnInitialized()
     {
         if (Pizza.Special.Name == "Margherita Family Size")
         {
             Pizza.DefaultSize = 24;
             Pizza.Size = 24;
-        }
-    }
-
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        if (Pizza.Special.Name == "Margherita Family Size")
-        {
-            Pizza.DefaultSize = 24;
-            Pizza.Size = 24;
-
-            if (firstRender)
-            {
-                await JS.InvokeVoidAsync("disableElement", sizeRange);
-            }
         }
     }
 }

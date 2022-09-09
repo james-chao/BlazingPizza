@@ -1,9 +1,12 @@
-﻿namespace BlazingPizza;
+﻿using System.ComponentModel.DataAnnotations.Schema;
+
+namespace BlazingPizza;
 /// <summary>
 /// Represents a customized pizza as part of an order
 /// </summary>
 public class Pizza
 {
+    [NotMapped]//將此欄位排除
     public int DefaultSize { get; set; } = 12;
     public const int MinimumSize = 9;
     public const int MaximumSize = 17;
