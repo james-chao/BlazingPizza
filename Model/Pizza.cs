@@ -6,7 +6,7 @@ namespace BlazingPizza;
 /// </summary>
 public class Pizza
 {
-    [NotMapped]//將此欄位排除
+    [NotMapped]//Entity Framework 將此欄位排除
     public int DefaultSize { get; set; } = 12;
     public const int MinimumSize = 9;
     public const int MaximumSize = 17;

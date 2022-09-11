@@ -3,6 +3,7 @@
 @inject HttpClient HttpClient
 @inject NavigationManager NavigationManager
 @inject OrderState OrderState
+@inject IJSRuntime JsRuntime
 
 <div class="main">
   <ul class="pizza-cards">
@@ -39,7 +40,7 @@
             @foreach (var configuredPizza in order.Pizzas)
             {
               <div class="cart-item">
-                  <a @onclick="@(() => OrderState.RemoveConfiguredPizza(configuredPizza))" class="delete-item">x</a>
+                  <a @onclick="@(async () => await ShowConfirm(configuredPizza))" class="delete-item">x</a>
                   <div class="title">@(configuredPizza.Size)" @configuredPizza.Special.Name</div>
                   <div class="item-price">
                       @configuredPizza.GetFormattedTotalPrice()
@@ -63,12 +64,41 @@
 </div>
 
 @code {
-  List<PizzaSpecial> specials = new List<PizzaSpecial>();
-  Order order => OrderState.Order;
+    List<PizzaSpecial> specials = new List<PizzaSpecial>();
+    Order order => OrderState.Order;
 
-  protected override async Task OnInitializedAsync()
-  {
-      specials = await HttpClient.GetFromJsonAsync<List<PizzaSpecial>>(NavigationManager.BaseUri + "specials");
-  }
+    protected override async Task OnInitializedAsync()
+    {
+        specials = await HttpClient.GetFromJsonAsync<List<PizzaSpecial>>(NavigationManager.BaseUri + "specials");
+    }
+
+    private async Task ShowConfirm(Pizza removePizza)
+    {
+        var messageParams = new
+        {
+            title = "Are you sure?",
+            text = $"Do you want to remove the {removePizza.Special.Name} from your order?",
+            icon = "warning",
+            buttons = new
+            {
+                abort = new
+                {
+                    text = "Leave it in my order",
+                    value = false
+                },
+                confirm = new
+                {
+                    text = "Remove pizza",
+                    value = true
+                }
+            },
+            dangerMode = true
+        };
+
+        if (await JsRuntime.InvokeAsync<bool>("swal", messageParams))
+        {
+            OrderState.RemoveConfiguredPizza(removePizza);
+        }
+    }
 }
 		

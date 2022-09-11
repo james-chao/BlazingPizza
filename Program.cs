@@ -10,7 +10,7 @@ builder.Services.AddRazorPages();
 builder.Services.AddServerSideBlazor();
 builder.Services.AddHttpClient();
 builder.Services.AddDbContext<PizzaStoreContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("PizzaStoreContext")));
+    options.UseSqlite(builder.Configuration.GetConnectionString("PizzaStoreContext")));
 
 // Register the OrderState service
 builder.Services.AddScoped<OrderState>();
