@@ -214,9 +214,14 @@ form {
 }
 
 .order-contents {
-    overflow-y: auto;
+    position: fixed;
+    height: 70%;
     padding: 2rem 1.5rem 1.5rem 1.5rem;
     flex-grow: 1;
+    overflow-y: scroll;
+    top: 5rem;
+    bottom: 37rem;
+    width: 20%;
 }
 
     .order-contents h2 {
@@ -226,9 +231,11 @@ form {
         margin-bottom: 1rem;
         font-family: 'Bahnschrift', Arial, Helvetica, sans-serif;
         text-transform: uppercase;
+        text-align:center;
     }
 
 .order-total {
+    position:fixed;
     background-color: rgb(191, 52, 52);
     height: 4rem;
     flex-shrink: 0;
@@ -239,6 +246,8 @@ form {
     font-size: 1.2rem;
     transition: all 600ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
     padding: 0 1.5rem;
+    bottom:4.6rem;
+    width:20%;
 }
 
 .order-total.hidden {

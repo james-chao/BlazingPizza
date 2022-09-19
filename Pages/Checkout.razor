@@ -57,6 +57,7 @@
         var response = await HttpClient.PostAsJsonAsync(NavigationManager.BaseUri + "orders", OrderState.Order);
         var newOrderId= await response.Content.ReadFromJsonAsync<int>();
         OrderState.ResetOrder();
+        //Log.Information($"checkout button click: {newOrderId}");
         NavigationManager.NavigateTo($"myorders/{newOrderId}");
     }
 }
